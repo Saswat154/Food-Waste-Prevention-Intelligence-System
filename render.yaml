@@ -1,3 +1,9 @@
+databases:
+  - name: wastewise-db
+    plan: free
+    databaseName: wastewise
+    user: wastewise_user
+
 services:
   - type: web
     name: wastewise-ai
@@ -10,8 +16,10 @@ services:
         value: 3.11.9
       - key: GEMINI_API_KEY
         sync: false
-      - key: SUPABASE_DB_URL
-        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: wastewise-db
+          property: connectionString
       - key: GEMINI_MODEL
         value: gemini-2.5-flash
       - key: EMBEDDING_MODEL

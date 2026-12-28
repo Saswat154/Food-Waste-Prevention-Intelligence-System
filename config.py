@@ -29,8 +29,11 @@ class Config:
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
     GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
 
-    # Database (Supabase PostgreSQL)
-    SUPABASE_DB_URL: str = os.getenv("SUPABASE_DB_URL", "").strip()
+    # Database (Render PostgreSQL DATABASE_URL or SUPABASE_DB_URL)
+    SUPABASE_DB_URL: str = (
+        os.getenv("DATABASE_URL", "").strip()
+        or os.getenv("SUPABASE_DB_URL", "").strip()
+    )
 
     # RAG Settings
     EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2").strip()
